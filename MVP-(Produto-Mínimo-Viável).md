@@ -1,4 +1,3 @@
-# MVP (Produto Mínimo Viável)
 O MVP do sistema de gestão urbana é uma versão inicial do software desktop que visa fornecer as funcionalidades básicas necessárias para o gerenciamento das pequenas fazendas urbanas. Ele permitirá aos usuários a gestão de fornecedores, acompanhamento da produção agrícola e a disponibilidade dos produtos à venda de forma simples e eficiente. 
 ## Funcionalidades Principais no Protótipo
 1. Gestão de Fornecedores: Os administradores poderão cadastrar, editar, buscar e bloquear fornecedores de insumos agrícolas, como sementes, equipamentos. Os demais usuários terão acesso apenas a visualização.
