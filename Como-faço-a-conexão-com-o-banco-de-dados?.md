@@ -1,13 +1,11 @@
-## Ligação Banco de dados
-
 Este projeto utiliza o banco de dados **MS SQL Server** em um contêiner Docker. Abaixo estão os passos para configurar o ambiente de banco de dados e estabelecer a conexão usando o **DBeaver**.
 
-### Pré-requisitos
+## Pré-requisitos
 
 - **Docker**: Para criação e execução do contêiner. [Baixe o Docker para Windows aqui](https://feji.us/o3l9x2).
 - **DBeaver**: Uma interface gráfica para conectar e gerenciar o banco de dados. [Baixe o DBeaver para Windows aqui](https://dbeaver.io/files/dbeaver-ce-latest-x86_64-setup.exe).
 
-### Passo 1: Configuração do Contêiner MS SQL Server
+## Passo 1: Configuração do Contêiner MS SQL Server
 
 1. Após instalar o Docker, execute o seguinte comando no terminal (CMD ou PowerShell) para baixar a imagem do **MS SQL Server** e criar o contêiner:
 
@@ -21,7 +19,7 @@ Este projeto utiliza o banco de dados **MS SQL Server** em um contêiner Docker.
    docker ps
    ```
 
-### Passo 2: Conectar ao Banco de Dados usando DBeaver
+## Passo 2: Conectar ao Banco de Dados usando DBeaver
 
 1. Abra o **DBeaver** e crie uma nova conexão:
    - Clique em **Nova Conexão** e selecione **SQL Server**.
@@ -36,31 +34,31 @@ Este projeto utiliza o banco de dados **MS SQL Server** em um contêiner Docker.
 
 3. Teste a conexão para garantir que o DBeaver esteja se conectando corretamente ao SQL Server.
 
-### Passo 3: Configuração do Banco de Dados e Permissões
+## Passo 3: Configuração do Banco de Dados e Permissões
 
 Após conectar ao banco de dados no DBeaver, siga os passos abaixo para criar o login, banco de dados e usuário:
 
-#### 1. Criar o Login
+### 1. Criar o Login
 
    ```sql
    USE [master];
    CREATE LOGIN [sky] WITH PASSWORD = 'S3nha@F0rte!';
    ```
 
-#### 2. Criar o Banco de Dados
+### 2. Criar o Banco de Dados
 
    ```sql
    CREATE DATABASE [Skygreen];
    ```
 
-#### 3. Criar o Usuário no Banco de Dados
+### 3. Criar o Usuário no Banco de Dados
 
    ```sql
    USE [Skygreen];
    CREATE USER [sky] FOR LOGIN [sky];
    ```
 
-#### 4. Conceder Permissões ao Usuário
+### 4. Conceder Permissões ao Usuário
 
    ```sql
    EXEC sp_addrolemember 'db_owner', 'sky';
@@ -70,7 +68,7 @@ Após conectar ao banco de dados no DBeaver, siga os passos abaixo para criar o 
 
 Esses comandos garantirão que o usuário `sky` tenha as permissões necessárias para gerenciar e acessar os dados no banco **Skygreen**.
 
-### Observações
+## Observações
 
 - Certifique-se de que a senha utilizada no comando Docker para o usuário `SA` (exemplo: `yourStrong(!)Password`) seja segura e esteja de acordo com as políticas de segurança do SQL Server.
 - Caso precise reiniciar o contêiner, utilize:
